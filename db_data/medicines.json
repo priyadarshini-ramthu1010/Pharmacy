@@ -1,0 +1,26 @@
+[
+    {
+        "medicineName": "Paracetamol 650 Test",
+        "brand": "Cipla",
+        "category": "Pain Relief",
+        "price": 45.0,
+        "stock": 100,
+        "description": "Fever and pain reducer",
+        "image": "",
+        "expiryDate": "2028-12-31",
+        "manufacturer": "Cipla Ltd.",
+        "_id": "deecaecb-621f-4017-94cb-ec7a6802c2a0"
+    },
+    {
+        "medicineName": "Ibuprofen 400",
+        "brand": "Abbott",
+        "category": "Pain Relief",
+        "price": 12.5,
+        "stock": 149,
+        "description": "Anti-inflammatory pain reliever",
+        "image": "",
+        "expiryDate": "71031-02-02",
+        "manufacturer": "Abbott Laboratories",
+        "_id": "953416ca-31cc-4388-95e0-562c3c15e180"
+    }
+]

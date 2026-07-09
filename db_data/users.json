@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Test Customer",
+        "email": "test@gmail.com",
+        "password": "$2b$12$JEJ0mjh35x8nvCujEFsChuI.nRRcSirhIPp.rOH5tRZXp1kRyw8jK",
+        "role": "customer",
+        "status": "active",
+        "createdAt": "2026-07-09T15:00:00",
+        "_id": "c89c55c7-439d-4062-a40b-77988e53fa7d"
+    },
+    {
+        "name": "Test Admin",
+        "email": "admin@gmail.com",
+        "password": "$2b$12$risixroz82f3JoYAgSsn8OJfgoJfBaNE8FX4CLtcBY4PLNRoQMP1G",
+        "role": "admin",
+        "status": "active",
+        "createdAt": "2026-07-09T15:00:00",
+        "_id": "07d544b4-fca2-4df9-ae1c-e611e90e2d6e"
+    },
+    {
+        "name": "New User",
+        "email": "new@gmail.com",
+        "phone": "",
+        "password": "$2b$12$jxBO9m9VIaWMo/lv1THgzOP6eO0cMi7z1qzzXYVoOJI7.DVuM2RQu",
+        "address": "",
+        "role": "customer",
+        "status": "active",
+        "createdAt": "2026-07-09T19:11:18.013271",
+        "_id": "75d00963-4655-4f39-8ffc-6a6c33888dc6"
+    },
+    {
+        "name": "Rahul",
+        "email": "rahul@gmail.com",
+        "phone": "98765432101234567890",
+        "password": "$2b$12$21fp8f2492Oveau33J3zKOIpxAbjF4FrCEzFvny2HFGkGm6KRhr6K",
+        "address": "123 Health Ave, Pharma City123 Main St, New York, NY 10001",
+        "role": "customer",
+        "status": "active",
+        "createdAt": "2026-07-09T19:12:50.919266",
+        "_id": "ed2109ee-6b08-4ecc-a66a-920b750b6d2f"
+    }
+]

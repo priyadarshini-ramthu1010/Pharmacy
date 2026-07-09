@@ -1,0 +1,23 @@
+[
+    {
+        "userId": "ed2109ee-6b08-4ecc-a66a-920b750b6d2f",
+        "userName": "Rahul",
+        "userEmail": "rahul@gmail.com",
+        "userPhone": "98765432101234567890",
+        "userAddress": "123 Health Ave, Pharma City123 Main St, New York, NY 10001",
+        "items": [
+            {
+                "medicineId": "953416ca-31cc-4388-95e0-562c3c15e180",
+                "medicineName": "Ibuprofen 400",
+                "brand": "Abbott",
+                "quantity": 1,
+                "price": 12.5
+            }
+        ],
+        "totalAmount": 12.5,
+        "paymentMethod": "Cash on Delivery",
+        "status": "Pending",
+        "createdAt": "2026-07-09T19:35:58.085812",
+        "_id": "ed18cf29-e19b-4bcf-b1d6-2bb6720c3f68"
+    }
+]

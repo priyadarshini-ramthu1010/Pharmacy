@@ -1,0 +1,16 @@
+[
+    {
+        "userId": "ed2109ee-6b08-4ecc-a66a-920b750b6d2f",
+        "items": [
+            {
+                "medicineId": "deecaecb-621f-4017-94cb-ec7a6802c2a0",
+                "medicineName": "Paracetamol 650 Test",
+                "brand": "Cipla",
+                "quantity": 2,
+                "price": 45.0
+            }
+        ],
+        "total": 90.0,
+        "_id": "92fac63a-2f4d-4894-97d3-287dfd28ff06"
+    }
+]

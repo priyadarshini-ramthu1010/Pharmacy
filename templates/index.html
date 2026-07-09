@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Premium Pharmacy Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Dynamic Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigateTo('home')">
+                <i class="fa-solid fa-prescription-bottle-medical logo-icon"></i>
+                <span>Pharma<span class="accent-text">Care</span></span>
+            </a>
+
+            <!-- Toggle Navigation Menus -->
+            <nav class="nav-menu" id="nav-links">
+                <a href="#" class="nav-item active" id="nav-home" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                <a href="#" class="nav-item" id="nav-browse" onclick="navigateTo('browse')">
+                    <i class="fa-solid fa-pills"></i> Browse
+                </a>
+                <a href="#" class="nav-item" id="nav-cart" onclick="navigateTo('cart')">
+                    <i class="fa-solid fa-cart-shopping"></i> Cart
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-orders" onclick="navigateTo('orders')">
+                    <i class="fa-solid fa-receipt"></i> Orders
+                </a>
+                <a href="#" class="nav-item" id="nav-profile" onclick="navigateTo('profile')">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+                
+                <!-- Admin Only Links -->
+                <a href="#" class="nav-item admin-only hidden" id="nav-admin-dashboard" onclick="navigateTo('admin-dashboard')">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item admin-only hidden" id="nav-admin-medicines" onclick="navigateTo('admin-medicines')">
+                    <i class="fa-solid fa-folder-open"></i> Medicines
+                </a>
+                <a href="#" class="nav-item admin-only hidden" id="nav-admin-categories" onclick="navigateTo('admin-categories')">
+                    <i class="fa-solid fa-tags"></i> Categories
+                </a>
+                <a href="#" class="nav-item admin-only hidden" id="nav-admin-users" onclick="navigateTo('admin-users')">
+                    <i class="fa-solid fa-users"></i> Users
+                </a>
+                <a href="#" class="nav-item admin-only hidden" id="nav-admin-orders" onclick="navigateTo('nav-admin-orders')">
+                    <!-- note: we will route properly via navigateTo('admin-orders') -->
+                    <i class="fa-solid fa-box"></i> Manage Orders
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher -->
+                <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-sun" id="theme-icon-sun"></i>
+                    <i class="fa-solid fa-moon hidden" id="theme-icon-moon"></i>
+                </button>
+
+                <!-- Auth Buttons -->
+                <div class="auth-buttons" id="auth-buttons-container">
+                    <button class="btn btn-outline" onclick="navigateTo('login')">Login</button>
+                    <button class="btn btn-primary" onclick="navigateTo('register')">Register</button>
+                </div>
+                
+                <!-- User dropdown info -->
+                <div class="user-menu hidden" id="user-menu-dropdown">
+                    <div class="user-badge" onclick="toggleDropdown()">
+                        <div class="avatar" id="user-avatar-initial">U</div>
+                        <span class="user-name-text" id="user-display-name">User</span>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    </div>
+                    <div class="dropdown-list hidden" id="user-dropdown-list">
+                        <a href="#" onclick="navigateTo('profile'); toggleDropdown();"><i class="fa-solid fa-user-circle"></i> Edit Profile</a>
+                        <a href="#" onclick="navigateTo('orders'); toggleDropdown();"><i class="fa-solid fa-history"></i> My Orders</a>
+                        <a href="#" class="admin-only-link hidden" onclick="navigateTo('admin-dashboard'); toggleDropdown();"><i class="fa-solid fa-gauge"></i> Admin Panel</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="handleLogout(); toggleDropdown();" class="logout-link"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Navigation Toggle -->
+                <button class="mobile-nav-toggle" id="mobile-nav-btn" onclick="toggleMobileNav()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Rendering Screen -->
+    <main class="main-content" id="app-viewport">
+        <!-- Views will be injected dynamically here -->
+    </main>
+
+    <!-- Generic Modal for Medicine Details -->
+    <div class="modal-backdrop hidden" id="med-details-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3 id="modal-med-title">Medicine Name</h3>
+                <button class="modal-close" onclick="closeModal('med-details-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-med-body">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal for Admin Medicine (Create/Edit) -->
+    <div class="modal-backdrop hidden" id="admin-med-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="admin-med-modal-title">Add New Medicine</h3>
+                <button class="modal-close" onclick="closeModal('admin-med-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="admin-med-form" enctype="multipart/form-data">
+                    <input type="hidden" id="med-form-id">
+                    
+                    <div class="form-group">
+                        <label for="med-form-name">Medicine Name *</label>
+                        <input type="text" id="med-form-name" required placeholder="e.g. Paracetamol 650">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="med-form-brand">Brand Name</label>
+                            <input type="text" id="med-form-brand" placeholder="e.g. Cipla">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-form-category">Category *</label>
+                            <select id="med-form-category" required>
+                                <!-- Categories populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="med-form-price">Price ($) *</label>
+                            <input type="number" step="0.01" id="med-form-price" required min="0" placeholder="e.g. 45.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-form-stock">Initial Stock *</label>
+                            <input type="number" id="med-form-stock" required min="0" placeholder="e.g. 100">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="med-form-expiry">Expiry Date</label>
+                            <input type="date" id="med-form-expiry">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-form-manufacturer">Manufacturer</label>
+                            <input type="text" id="med-form-manufacturer" placeholder="e.g. Cipla Laboratories">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="med-form-desc">Description</label>
+                        <textarea id="med-form-desc" rows="3" placeholder="Enter medicine uses, ingredients, instructions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="med-form-image">Product Image File</label>
+                        <input type="file" id="med-form-image" accept="image/*">
+                        <small class="form-tip">Leave empty to keep current image or use default placeholder.</small>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('admin-med-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Modal for Admin Category (Create/Edit) -->
+    <div class="modal-backdrop hidden" id="admin-cat-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="admin-cat-modal-title">Add Category</h3>
+                <button class="modal-close" onclick="closeModal('admin-cat-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="admin-cat-form">
+                    <input type="hidden" id="cat-form-id">
+                    <div class="form-group">
+                        <label for="cat-form-name">Category Name *</label>
+                        <input type="text" id="cat-form-name" required placeholder="e.g. Pain Relief">
+                    </div>
+                    <div class="form-group">
+                        <label for="cat-form-desc">Description</label>
+                        <textarea id="cat-form-desc" rows="3" placeholder="Enter category description..."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" onclick="closeModal('admin-cat-modal')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPA Client Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
